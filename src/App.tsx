@@ -2,22 +2,15 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import IntersectObserver from '@/components/common/IntersectObserver';
 import { Toaster } from '@/components/ui/sonner';
-
+import { CMSProvider } from '@/contexts/CMSContext';
 import { routes } from './routes';
-
-// import { AuthProvider } from '@/contexts/AuthContext';
-// import { RouteGuard } from '@/components/common/RouteGuard';
 
 const App: React.FC = () => {
   return (
-    <Router>
-      {/*<AuthProvider>*/}
-      {/*<RouteGuard>*/}
-      <IntersectObserver />
-      <div className="flex flex-col min-h-screen">
-        {/*<Header />*/}
-        <main className="flex-grow">
-          <Routes>
+    <CMSProvider>
+      <Router>
+        <IntersectObserver />
+        <Routes>
           {routes.map((route, index) => (
             <Route
               key={index}
@@ -26,13 +19,10 @@ const App: React.FC = () => {
             />
           ))}
           <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </main>
-      </div>
-      <Toaster />
-      {/*</RouteGuard>*/}
-      {/*</AuthProvider>*/}
-    </Router>
+        </Routes>
+        <Toaster richColors position="top-right" />
+      </Router>
+    </CMSProvider>
   );
 };
 
