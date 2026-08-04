@@ -39,8 +39,7 @@ const AdmissionsPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    await new Promise(r => setTimeout(r, 800));
-    submitContact({
+    await submitContact({
       name: form.fullName,
       email: form.parent_email || 'N/A',
       phone: form.parent_phone,

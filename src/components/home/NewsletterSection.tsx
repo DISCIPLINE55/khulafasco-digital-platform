@@ -14,9 +14,7 @@ const NewsletterSection: React.FC = () => {
     if (!email.trim()) return;
 
     setLoading(true);
-    await new Promise(r => setTimeout(r, 600));
-
-    const success = subscribeNewsletter(email.trim());
+    const success = await subscribeNewsletter(email.trim());
     if (success) {
       setSubscribed(true);
       setEmail('');

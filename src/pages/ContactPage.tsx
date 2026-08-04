@@ -14,8 +14,7 @@ const ContactPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    await new Promise(r => setTimeout(r, 700));
-    submitContact({ ...form, status: 'new' });
+    await submitContact({ ...form, status: 'new' });
     setSent(true);
     toast.success('Message sent! We will respond within 24–48 hours.');
     setLoading(false);

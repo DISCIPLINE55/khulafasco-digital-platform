@@ -19,13 +19,13 @@ const AdminGalleryPage: React.FC = () => {
     setShowForm(false);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (editId) {
-      updateAlbum(editId, form);
+      await updateAlbum(editId, form);
       toast.success('Album updated.');
     } else {
-      createAlbum({ ...form, itemCount: 0, images: [] });
+      await createAlbum({ ...form, itemCount: 0, images: [] });
       toast.success('Album created.');
     }
     resetForm();
@@ -120,7 +120,7 @@ const AdminGalleryPage: React.FC = () => {
             <h3 className="font-bold mb-2">Delete Album?</h3>
             <p className="text-sm text-muted-foreground mb-5">All photos in this album will be removed.</p>
             <div className="flex gap-3">
-              <button onClick={() => { deleteAlbum(confirmDelete); setConfirmDelete(null); toast.success('Album deleted.'); }}
+              <button onClick={async () => { await deleteAlbum(confirmDelete); setConfirmDelete(null); toast.success('Album deleted.'); }}
                 className="flex-1 bg-destructive text-destructive-foreground py-2 rounded text-sm font-medium">Delete</button>
               <button onClick={() => setConfirmDelete(null)} className="flex-1 border border-border py-2 rounded text-sm font-medium hover:bg-muted">Cancel</button>
             </div>

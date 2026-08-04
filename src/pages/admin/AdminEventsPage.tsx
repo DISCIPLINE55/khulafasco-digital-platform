@@ -21,13 +21,13 @@ const AdminEventsPage: React.FC = () => {
     setShowForm(false);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (editId) {
-      updateEvent(editId, form);
+      await updateEvent(editId, form);
       toast.success('Event updated.');
     } else {
-      createEvent({ ...form, imageUrl: '' });
+      await createEvent({ ...form, imageUrl: '' });
       toast.success('Event created.');
     }
     resetForm();
@@ -168,7 +168,7 @@ const AdminEventsPage: React.FC = () => {
             <h3 className="font-bold mb-2">Delete Event?</h3>
             <p className="text-sm text-muted-foreground mb-5">This action cannot be undone.</p>
             <div className="flex gap-3">
-              <button onClick={() => { deleteEvent(confirmDelete); setConfirmDelete(null); toast.success('Event deleted.'); }}
+              <button onClick={async () => { await deleteEvent(confirmDelete); setConfirmDelete(null); toast.success('Event deleted.'); }}
                 className="flex-1 bg-destructive text-destructive-foreground py-2 rounded text-sm font-medium hover:opacity-90">Delete</button>
               <button onClick={() => setConfirmDelete(null)}
                 className="flex-1 border border-border py-2 rounded text-sm font-medium hover:bg-muted">Cancel</button>

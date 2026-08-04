@@ -44,10 +44,10 @@ const AdminNewsEditor: React.FC = () => {
     };
 
     if (isNew) {
-      createNews(data);
+      await createNews(data);
       toast.success('Article created successfully.');
     } else if (id) {
-      updateNews(id, data);
+      await updateNews(id, data);
       toast.success('Article updated successfully.');
     }
     navigate('/admin/news');

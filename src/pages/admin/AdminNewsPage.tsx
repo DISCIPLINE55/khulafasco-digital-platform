@@ -17,15 +17,15 @@ const AdminNewsPage: React.FC = () => {
     .filter(n => statusFilter === 'all' || n.status === statusFilter)
     .filter(n => !search || n.title.toLowerCase().includes(search.toLowerCase()));
 
-  const handleDelete = (id: string) => {
-    deleteNews(id);
+  const handleDelete = async (id: string) => {
+    await deleteNews(id);
     setConfirmDelete(null);
     toast.success('Article deleted.');
   };
 
-  const toggleStatus = (article: NewsArticle) => {
+  const toggleStatus = async (article: NewsArticle) => {
     const newStatus = article.status === 'published' ? 'draft' : 'published';
-    updateNews(article.id, { status: newStatus });
+    await updateNews(article.id, { status: newStatus });
     toast.success(`Article ${newStatus === 'published' ? 'published' : 'unpublished'}.`);
   };
 
