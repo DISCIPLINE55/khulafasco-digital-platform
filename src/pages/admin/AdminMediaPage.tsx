@@ -16,7 +16,7 @@ interface MediaFile {
 }
 
 const DEMO_MEDIA: MediaFile[] = [
-  { id: '1', name: 'school-crest.png', type: 'image', size: '42 KB', url: 'https://miaoda-conversation-file.s3cdn.medo.dev/user-d9h6v9q0nqww/app-dgk5cynstji9/20260803/1000436018.png', uploadedAt: '2026-04-01', dimensions: '512×512' },
+  { id: '1', name: 'school-crest.png', type: 'image', size: '42 KB', url: 'https://miaoda-conversation-file.s3cdn.medo.dev/user-d9h6v9q0nqww/app-dgk5cynstji9/20260804/school-crest.png_1785824174114.png', uploadedAt: '2026-04-01', dimensions: '512×512' },
   { id: '2', name: 'sports-day-2026.jpg', type: 'image', size: '1.2 MB', url: 'https://miaoda-site-img.s3cdn.medo.dev/images/KLing_a0261acd-f7ee-499d-894b-ad5fcc433ed6.jpg', uploadedAt: '2026-04-25', dimensions: '1920×1080' },
   { id: '3', name: 'ramadan-programme.jpg', type: 'image', size: '980 KB', url: 'https://miaoda-site-img.s3cdn.medo.dev/images/KLing_fae2e9d8-ed09-4d6f-a6f9-866abf61bfb6.jpg', uploadedAt: '2026-04-18', dimensions: '1600×900' },
   { id: '4', name: 'computer-lab.jpg', type: 'image', size: '1.5 MB', url: 'https://miaoda-site-img.s3cdn.medo.dev/images/KLing_d7c13d5b-a5c5-4b1f-88ef-18b97b7dccc1.jpg', uploadedAt: '2026-04-10', dimensions: '1920×1280' },

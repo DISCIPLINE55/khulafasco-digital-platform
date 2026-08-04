@@ -20,7 +20,7 @@ export const SCHOOL = {
   schoolCode: '0030311',
   category: 'F',
   religion: 'Islamic',
-  crestUrl: 'https://miaoda-conversation-file.s3cdn.medo.dev/user-d9h6v9q0nqww/app-dgk5cynstji9/20260803/1000436018.png',
+  crestUrl: 'https://miaoda-conversation-file.s3cdn.medo.dev/user-d9h6v9q0nqww/app-dgk5cynstji9/20260804/school-crest.png_1785824174114.png',
   social: {
     facebook: '#',
     twitter: '#',
