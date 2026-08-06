@@ -1,0 +1,171 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+
+    /* School brand colors */
+    --school-green: 150 79% 23%;        /* #0E683C */
+    --school-maroon: 352 100% 25%;      /* #800020 */
+    --school-cream: 54 52% 93%;         /* #F7F5E1 */
+
+    /* Minimal design system */
+    --background: 0 0% 100%;
+    --foreground: 221 39% 11%;          /* #111827 */
+    --card: 0 0% 100%;
+    --card-foreground: 221 39% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 39% 11%;
+
+    /* Primary = school green */
+    --primary: 150 79% 23%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary = school maroon */
+    --secondary: 352 100% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;     /* #6B7280 */
+
+    /* Accent = cream */
+    --accent: 54 52% 93%;
+    --accent-foreground: 221 39% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;              /* #E5E7EB */
+    --input: 220 13% 91%;
+    --ring: 150 79% 23%;
+
+    --chart-1: 150 79% 23%;
+    --chart-2: 352 100% 25%;
+    --chart-3: 54 52% 70%;
+    --chart-4: 150 40% 50%;
+    --chart-5: 352 60% 45%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 221 39% 11%;
+    --sidebar-primary: 150 79% 23%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 221 39% 11%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 150 79% 23%;
+
+    --education-blue: 217 91% 60%;
+    --education-green: 150 79% 23%;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --info: 199 89% 48%;
+
+    --shadow-card: 0 1px 3px 0 rgba(0,0,0,0.07), 0 1px 2px -1px rgba(0,0,0,0.05);
+    --shadow-hover: 0 4px 12px 0 rgba(14,104,60,0.12);
+    --gradient-primary: linear-gradient(135deg, hsl(150 79% 23%) 0%, hsl(150 79% 32%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(54 52% 97%) 100%);
+    --gradient-background: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(54 52% 98%) 100%);
+  }
+
+  .dark {
+    --background: 221 39% 8%;
+    --foreground: 210 40% 96%;
+    --card: 221 39% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 221 39% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 150 65% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 352 70% 38%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 96%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 150 65% 38%;
+    --sidebar-background: 221 39% 6%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 150 65% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 150 65% 38%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    line-height: 1.25;
+    @apply text-balance;
+  }
+
+  p, li {
+    @apply text-pretty;
+  }
+}
+
+@layer utilities {
+  .text-school-green {
+    color: hsl(var(--school-green));
+  }
+  .bg-school-green {
+    background-color: hsl(var(--school-green));
+  }
+  .text-school-maroon {
+    color: hsl(var(--school-maroon));
+  }
+  .bg-school-maroon {
+    background-color: hsl(var(--school-maroon));
+  }
+  .bg-school-cream {
+    background-color: hsl(var(--school-cream));
+  }
+  .border-school-green {
+    border-color: hsl(var(--school-green));
+  }
+  .border-school-maroon {
+    border-color: hsl(var(--school-maroon));
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .container-tight {
+    @apply max-w-6xl mx-auto px-4 md:px-8;
+  }
+
+  .gradient-text-green {
+    background-image: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
