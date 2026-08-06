@@ -166,6 +166,22 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [dashboardStats, setDashboardStats] = useState<DashboardStats | null>(null);
 
   // ---- Auth: restore session from Supabase ----
+  const resolveProfile = useCallback(async (userId: string, email: string) => {
+    const { data } = await supabase
+      .from('profiles')
+      .select('id, full_name, role')
+      .eq('id', userId)
+      .maybeSingle();
+
+    setCurrentUser({
+      id: userId,
+      email,
+      name: data?.full_name ?? email,
+      role: (data?.role === 'super_admin' ? 'super_admin' : 'content_admin'),
+    });
+    setAuthLoading(false);
+  }, []);
+
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session?.user) {
@@ -184,23 +200,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     });
     return () => listener.subscription.unsubscribe();
-  }, []);
-
-  const resolveProfile = async (userId: string, email: string) => {
-    const { data } = await supabase
-      .from('profiles')
-      .select('id, full_name, role')
-      .eq('id', userId)
-      .maybeSingle();
-
-    setCurrentUser({
-      id: userId,
-      email,
-      name: data?.full_name ?? email,
-      role: (data?.role === 'super_admin' ? 'super_admin' : 'content_admin'),
-    });
-    setAuthLoading(false);
-  };
+  }, [resolveProfile]);
 
   const login = async (email: string, password: string): Promise<boolean> => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
