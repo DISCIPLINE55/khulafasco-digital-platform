@@ -21,7 +21,7 @@ const AdminLoginPage: React.FC = () => {
       toast.success('Welcome back!');
       navigate('/admin');
     } else {
-      toast.error('Invalid email or password. Demo: admin@akais.edu.gh / admin123');
+      toast.error('Invalid email or password. Please contact IT support if you need access.');
     }
     setLoading(false);
   };
